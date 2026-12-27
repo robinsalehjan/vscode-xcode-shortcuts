@@ -6,9 +6,19 @@ Thanks for your interest in contributing!
 - **Running tests:** see [`docs/TESTING.md`](docs/TESTING.md).
 - **Reporting bugs:** open an issue at [GitHub Issues](https://github.com/robinsalehjan/vscode-xcode-shortcuts/issues).
 
-## Pull Request Checklist
+## Pull request verification
 
-- [ ] `npm test` passes locally
-- [ ] `package.json` keybinding has all three platform keys (`mac`, `win`, `linux`)
-- [ ] `docs/SHORTCUTS.md` table updated
-- [ ] `CHANGELOG.md` entry added (date format: DD.MM.YYYY)
+Summarize the change and report what you checked, the result and any gaps.
+For shortcut or shortcut documentation changes, run `npm run test:structural`.
+It works without installing dependencies.
+
+For keybinding changes, also check the following items.
+
+- [ ] Verify the command, editor context and `mac`, `win` and `linux` mappings. Keep `key` equal to `mac`.
+- [ ] Update `docs/SHORTCUTS.md` to match `package.json`.
+- [ ] Add a dated `CHANGELOG.md` entry (`DD.MM.YYYY`).
+- [ ] Run `npm test` when the integration dependencies and a display are available. Otherwise, explain the limitation and check the integration results in CI.
+
+On headless Linux with Xvfb installed, run `xvfb-run -a npm run test:integration`
+after installing dependencies. Both suites run on Ubuntu and macOS for PRs to
+`main`. A redacted recording is optional if it helps explain the behavior.
