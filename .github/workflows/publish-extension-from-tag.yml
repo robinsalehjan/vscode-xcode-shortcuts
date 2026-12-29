@@ -7,11 +7,25 @@ name: 🚀 Publishing a new release to Visual Studio Marketplace
 permissions:
   contents: read
 jobs:
+  validate-version:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify tag matches package.json
+        uses: robinsalehjan/.github/actions/validate-version@5b6d68dfa8f9d98675fbf1b99f54613e24af7678 # v0.6.0
+        with:
+          tag: ${{ github.ref_name }}
+          prefix: ''
+          package-file: package.json
+
   tests:
     uses: ./.github/workflows/reusable-tests.yml
 
   deploy:
-    needs: [tests]
+    needs: [tests, validate-version]
     runs-on: ubuntu-latest
     env:
       OPEN_VSX_TOKEN: ${{ secrets.OPEN_VSX_TOKEN }}
