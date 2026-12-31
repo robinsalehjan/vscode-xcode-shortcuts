@@ -1,5 +1,7 @@
 # Running tests
 
+Use Node.js 24.5 or later for the integration tests. CI uses Node.js 24.
+
 ```bash
 npm install
 npm test                  # Run all tests
