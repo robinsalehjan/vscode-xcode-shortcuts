@@ -15,7 +15,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Verify tag matches package.json
-        uses: robinsalehjan/.github/actions/validate-version@5b6d68dfa8f9d98675fbf1b99f54613e24af7678 # v0.6.0
+        uses: robinsalehjan/.github/actions/validate-version@493c4eb1e3b5b6eab2d03d7a8f69f2fe49d90152 # v0.7.0
         with:
           tag: ${{ github.ref_name }}
           prefix: ''
@@ -30,8 +30,8 @@ jobs:
     env:
       OPEN_VSX_TOKEN: ${{ secrets.OPEN_VSX_TOKEN }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: 'npm'
