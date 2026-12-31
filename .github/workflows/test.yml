@@ -10,3 +10,5 @@ permissions:
 jobs:
   tests:
     uses: ./.github/workflows/reusable-tests.yml
+    with:
+      use-shared-setup: true
