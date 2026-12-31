@@ -1,5 +1,10 @@
 on:
   workflow_call:
+    inputs:
+      use-shared-setup:
+        description: Install locked dependencies for integration tests using the shared setup action.
+        type: boolean
+        default: false
 
 name: ♻️ Reusable test suite
 permissions:
@@ -24,11 +29,22 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install locked test dependencies
+        if: inputs.use-shared-setup
+        uses: robinsalehjan/.github/actions/setup-node@493c4eb1e3b5b6eab2d03d7a8f69f2fe49d90152 # v0.7.0
+        with:
+          node-version: '24'
+          cache: 'true'
+      # Keep tag-triggered releases on their existing installation path.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: ${{ !inputs.use-shared-setup }}
         with:
           node-version: 24
           cache: 'npm'
       - run: npm install
+        if: ${{ !inputs.use-shared-setup }}
       - name: Run integration tests (Linux)
         if: runner.os == 'Linux'
         run: xvfb-run -a npm run test:integration

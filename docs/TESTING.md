@@ -3,7 +3,7 @@
 Use Node.js 24.5 or later for the integration tests. CI uses Node.js 24.
 
 ```bash
-npm install
+npm ci                   # Reproduce the locked install used for PR and main integration tests
 npm test                  # Run all tests
 npm run test:structural   # Validate keybinding structure and SHORTCUTS.md sync (node:test, works without npm install)
 npm run test:integration  # Load extension in VS Code and verify commands (@vscode/test-electron + mocha)
@@ -13,4 +13,4 @@ npm run test:integration  # Load extension in VS Code and verify commands (@vsco
 
 **Integration tests** launch VS Code with the extension loaded and verify that all contributed keybindings match their expected key/command/when mappings, all referenced commands exist, and safe commands execute without errors.
 
-Both test suites run automatically on PRs to `main`. They also run as part of the publish workflow, where they must pass before deployment to the VS Code Marketplace.
+Both suites run on Ubuntu and macOS for PRs and pushes to `main`. Only the integration job installs dependencies. These runs use the shared Node setup with `npm ci`. Tag builds still use `npm install` and require both suites to pass before publishing.
