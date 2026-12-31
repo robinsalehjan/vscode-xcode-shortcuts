@@ -1,0 +1,32 @@
+name: Markdown feedback
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '**.[mM][dD]'
+      - '**.[mM][aA][rR][kK][dD][oO][wW][nN]'
+      - '.github/workflows/markdown.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    name: Markdown and local links (advisory)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check Markdown and local links
+        id: markdown
+        continue-on-error: true
+        uses: robinsalehjan/.github/actions/check-markdown@493c4eb1e3b5b6eab2d03d7a8f69f2fe49d90152 # v0.7.0
+        with:
+          check-external: 'false'
+      - name: Report findings
+        if: steps.markdown.outcome == 'failure'
+        run: echo "::warning::Review the Markdown check log for findings or setup errors. This check is advisory."

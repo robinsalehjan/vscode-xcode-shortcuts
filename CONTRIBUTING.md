@@ -22,3 +22,10 @@ For keybinding changes, also check the following items.
 On headless Linux with Xvfb installed, run `xvfb-run -a npm run test:integration`
 after installing dependencies. Both suites run on Ubuntu and macOS for PRs to
 `main`. A redacted recording is optional if it helps explain the behavior.
+
+### Markdown feedback
+
+On PRs that change Markdown, the advisory check scans all tracked Markdown
+files so it can catch incoming links to renamed pages and headings. It checks
+local paths and anchors without requesting external links. Review the file
+and line numbers in the check log. Findings do not block merging or publishing.
